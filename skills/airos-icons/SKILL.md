@@ -32,8 +32,8 @@ BShape calls, and never ship a PNG:** both blur at 125 to 175 %.
 2. **Pick each symbol in `references/symbol-catalog.md`**: one meaning, one
    symbol, across all apps. Not listed: `airicon.py find WORDS -o found.png`,
    look at the picture, choose. Search for what the picture shows ("folder",
-   "clock"), one or two words at a time, not for the command's name. Draw your own only when the library has
-   nothing (`references/symbols.md`).
+   "clock"), one or two words at a time, not for the command's name. Draw your
+   own only when the library has nothing (`references/symbols.md`).
 3. **Make the sources** in the program's `icons/` directory, and commit them:
    ```sh
    airicon.py get folder-open -o icons/open.svg
@@ -45,7 +45,8 @@ BShape calls, and never ship a PNG:** both blur at 125 to 175 %.
    airicon.py sheet icons/open.svg -o open.png       # every scale, zoomed
    airicon.py check icons/*.svg
    ```
-   Open the PNG with the Read tool every time. `check` finds blurred edges,
+   Open the PNG and look at it every time (Claude Code: the Read tool; Codex:
+   `view_image`). `check` finds blurred edges,
    closed gaps, low contrast and look-alikes. It can't tell whether the
    picture is the right one. Fix the warnings, or know why one is fine.
 5. **Build and use:**
@@ -55,7 +56,7 @@ BShape calls, and never ship a PNG:** both blur at 125 to 175 %.
    Show them with `assets/VectorIcons.h` (`references/integration.md`), with
    a tooltip and an accessible name wherever there is no label.
 6. **See it run** on air/OS at 100, 125, 150 and 175 %, light and dark, with a
-   larger font. Capture device pixels (`docs/airos/scaling/devshot.cpp`): an
+   larger font. Capture device pixels (`docs/airos/scaling/devshot.cpp` in the Haiku tree): an
    ordinary screenshot is scaled down and hides blur.
 
 ## Workflow: application and document icons

@@ -1,0 +1,10 @@
+{
+	"name": "airos-skills",
+	"description": "Design, build and review native air/OS user interfaces: desktop windows, touch layouts and icons.",
+	"version": "1.0.0",
+	"author": {"name": "air/OS", "url": "https://airos.works"},
+	"homepage": "https://github.com/airos-works/airos-skills",
+	"repository": "https://github.com/airos-works/airos-skills",
+	"license": "MIT",
+	"keywords": ["airos", "haiku", "be-api", "ui", "icons"]
+}

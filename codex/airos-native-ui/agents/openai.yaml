@@ -1,0 +1,4 @@
+interface:
+  display_name: "air/OS Native UI"
+  short_description: "Build desktop interfaces with the air/OS Be APIs"
+  default_prompt: "Use $airos-native-ui to design or rebuild an air/OS application window."

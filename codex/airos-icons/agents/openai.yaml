@@ -1,0 +1,4 @@
+interface:
+  display_name: "air/OS Icons"
+  short_description: "Make sharp vector icons for air/OS apps"
+  default_prompt: "Use $airos-icons to choose, make and check the icons for this air/OS app."

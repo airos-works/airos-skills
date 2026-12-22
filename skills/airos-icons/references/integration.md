@@ -102,8 +102,8 @@ button->SetIcon(icon);
 A template uses only the symbol's shape, in the color of the glyphs around it, in
 both skins and pressed or selected. It renders at drawing density by itself.
 `MetalButton::SetIcon(const Icon&)` takes it: check the
-`MobileKit.h` the program compiles with for the other controls. Build it from the same library name as on the desktop, so both
-presentations show the same picture.
+`MobileKit.h` the program compiles with for the other controls. Build it from the
+same library name as on the desktop, so both presentations show the same picture.
 
 ## License
 

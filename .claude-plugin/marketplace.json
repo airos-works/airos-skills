@@ -1,0 +1,12 @@
+{
+	"name": "airos",
+	"description": "Skills for developing air/OS software",
+	"owner": {"name": "air/OS", "url": "https://airos.works"},
+	"plugins": [
+		{
+			"name": "airos-skills",
+			"description": "Design, build and review native air/OS user interfaces: desktop windows, touch layouts and icons.",
+			"source": "./"
+		}
+	]
+}

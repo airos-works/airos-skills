@@ -1,0 +1,49 @@
+name: Tests
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+  schedule:
+    - cron: '23 4 * * 1'
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    strategy:
+      matrix:
+        python: ['3.10', '3.x']
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: ${{ matrix.python }}
+      - run: python3 tests/test_repository.py
+      - run: python3 skills/airos-icons/tests/test_airicon.py
+      - name: Check the bundled icons
+        run: |
+          mkdir icons
+          for name in folder-open content-save undo redo trash-can cog; do
+            python3 skills/airos-icons/scripts/airicon.py get $name -o icons/$name.svg
+          done
+          python3 skills/airos-icons/scripts/airicon.py check --strict icons/*.svg skills/airos-icons/assets/examples/*.svg
+
+  mobile-kit:
+    # a reminder only: the kit lives in the system's repository
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v5
+      - name: Compare the Mobile Kit version with air/OS master
+        run: |
+          covered=$(tr '\n' ' ' < skills/airos-mobile-ui/SKILL.md | sed -n 's/.*B_MOBILE_KIT_VERSION`  *\([0-9]*\).*/\1/p')
+          current=$(curl -fsSL --retry 3 https://raw.githubusercontent.com/airos-works/haiku/master/headers/os/MobileKit.h | sed -n 's/^#define[[:space:]]*B_MOBILE_KIT_VERSION[[:space:]]*\([0-9]*\).*/\1/p')
+          echo "skill: ${covered:?}, air/OS master: ${current:?}"
+          if [ "$covered" != "$current" ]; then
+            echo "::warning::Mobile Kit is at version $current, airos-mobile-ui describes $covered"
+          fi

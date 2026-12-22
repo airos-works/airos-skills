@@ -16,7 +16,8 @@ FILES are `.svg` or `.hvif`. `sheet`, `check` and `build` also take `--kind`,
 `--sizes` and `--weight`, which override the attributes in the drawing. `--logical`
 says which sizes the program draws: the sheet and the checks then cover them at
 every scale. Without it they take 16 and 24 for symbols, 28, 32 and 36 for badges,
-16, 32 and 48 for app icons. With `--set` all of the sizes appear below each icon. `check` exits with 1 on an error, and with `--strict` on a warning.
+16, 32 and 48 for app icons. With `--set` all of the sizes appear below each icon. `check`
+exits with 1 on an error, and with `--strict` on a warning.
 
 The symbols of the catalog are bundled. `find`, and `get` of any other
 name, download the library once (1.3 MB, version and checksum are pinned) into
@@ -87,6 +88,7 @@ size, color and position are its own.
 
 ## Changing the tool
 
+The source is [airos-works/airos-skills](https://github.com/airos-works/airos-skills).
 `python3 tests/test_airicon.py` needs no network. After a change to `fit.py`, also
 look at a sheet of the whole catalog. A name used in `symbol-catalog.md` has to be
 in `assets/mdi-subset.json`: the test says so.
