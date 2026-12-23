@@ -26,6 +26,15 @@ Start with the task a person opens the window to do. Identify the first fact the
 - To draw a `BDirectWindow` entirely through its views, pass
   `B_NO_DIRECT_CONNECTION` to the constructor. This skips direct callbacks
   for the window's lifetime.
+- An app that produces frames (video, games, its own renderer) draws them
+  through the window when the desktop is composited, without a direct
+  connection: a connected window costs a screen-sized buffer that
+  `app_server` compares at every blank, and gets no GPU copies. Make the
+  frame `DeviceScale()` times the view's size in `B_RGB32`, draw it with
+  `B_DEVICE_PIXEL_BITMAP` in `B_OP_COPY`, and don't wait for the retrace.
+  Compositing is optional, so keep the other path. For OpenGL, pass
+  `BGL_DEVICE_PIXELS`. See "Programs on a composited desktop" in
+  `docs/airos/COMPOSITOR.md`.
 - For a cursor-free capture at device resolution, call
   `BScreen::ReadDeviceBitmap()` with an exact-size `B_RGB32` bitmap.
   Recheck dimensions if the mode changes. See `docs/airos/COMPOSITOR.md`
