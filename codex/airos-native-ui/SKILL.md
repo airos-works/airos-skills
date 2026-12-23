@@ -17,6 +17,20 @@ Start with the task a person opens the window to do. Identify the first fact the
 - Take every icon, symbol and sidebar badge from the `$airos-icons` skill: a vector that is sharp at each display scale. Never ship PNG glyphs or draw them with view calls.
 - Let controls draw with the current BControlLook. Pair panel, document, list and selection background roles with their corresponding text roles. Custom views can use SetViewUIColor and SetHighUIColor or query ui_color() when drawing. On B_COLORS_UPDATED refresh cached colors and bitmaps, forward system messages, and check the result while the window is open. Reserve series colors for data and supply names, units or distinct marks so color alone carries no meaning.
 
+## Composited desktops
+
+- For a translucent window, check `is_composited_desktop()` once at startup.
+  Use `B_TRANSPARENT_WINDOW` with straight alpha when available and provide
+  an opaque fallback. Fully clear pixels pass clicks through to the window
+  behind them. Test text contrast and hit targets over light and dark content.
+- To draw a `BDirectWindow` entirely through its views, pass
+  `B_NO_DIRECT_CONNECTION` to the constructor. This skips direct callbacks
+  for the window's lifetime.
+- For a cursor-free capture at device resolution, call
+  `BScreen::ReadDeviceBitmap()` with an exact-size `B_RGB32` bitmap.
+  Recheck dimensions if the mode changes. See `docs/airos/COMPOSITOR.md`
+  in the OS source for the supported capture paths.
+
 ## Wire and verify behavior
 
 Use a BMessage command for each operation and send menu items, buttons and shortcuts to the same handler. Set targets after attachment where the kit sets a default target. Preserve native text editing and Tab navigation. Set initial focus deliberately. In dialogs, make the safe primary action invokable with Return and honor Escape where dismissal is expected. Keep selection by stable identity when a live list refreshes.

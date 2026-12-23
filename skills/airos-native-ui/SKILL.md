@@ -91,6 +91,20 @@ placeholder names.
   Set sensible size limits, and check that the window shrinks again after
   growing.
 
+## Composited desktops
+
+- For a translucent window, check `is_composited_desktop()` once at startup.
+  Use `B_TRANSPARENT_WINDOW` with straight alpha when available and provide
+  an opaque fallback. Fully clear pixels pass clicks through to the window
+  behind them. Test text contrast and hit targets over light and dark content.
+- To draw a `BDirectWindow` entirely through its views, pass
+  `B_NO_DIRECT_CONNECTION` to the constructor. This skips direct callbacks
+  for the window's lifetime.
+- For a cursor-free capture at device resolution, call
+  `BScreen::ReadDeviceBitmap()` with an exact-size `B_RGB32` bitmap.
+  Recheck dimensions if the mode changes. See `docs/airos/COMPOSITOR.md`
+  in the OS source for the supported capture paths.
+
 ## Reviewing an existing window
 
 Work through `references/verification.md` § Review checklist, ordered by
