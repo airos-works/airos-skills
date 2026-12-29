@@ -54,6 +54,8 @@ placeholder names.
 
 ## Rules that matter most
 
+For actionable notifications, use `BNotification::SendWithReply()` when the target air/OS SDK and runtime support it. Pass a reachable messenger and a stable ID in your activation and close messages. Read `button` (0 for the body, 1 and up for actions) and `by_user` on close. A replacement sends no close reply. See `docs/airos/NOTIFICATIONS.md`.
+
 For a costly live filter on air/OS, use `BTextControl::SetModificationDelay(200000)` to wait 200 ms after typing. Read `Text()` on the window looper. An invocation flushes pending edits. Keep immediate delivery for cheap feedback. Check the target SDK and runtime for this API.
 
 - **Native first.** Use standard controls drawn by `BControlLook`, the system
