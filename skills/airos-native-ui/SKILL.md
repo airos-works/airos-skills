@@ -56,7 +56,7 @@ placeholder names.
 
 For actionable notifications, use `BNotification::SendWithReply()` when the target air/OS SDK and runtime support it. Pass a reachable messenger and a stable ID in your activation and close messages. Read `button` (0 for the body, 1 and up for actions) and `by_user` on close. A replacement sends no close reply. See `docs/airos/NOTIFICATIONS.md`. Desktop banner timeout closes the reply contract. Provide an ordinary on-click destination for later use from Notification Center. Test quiet delivery there with Do Not Disturb enabled.
 
-Banner previews may be hidden and a persistent banner can outlive the requested timeout. Keep reply targets valid until closure.
+Banner previews may be hidden and a persistent banner can outlive the requested timeout. Keep reply targets valid until closure. Check that an hour-long pause keeps its deadline when preferences reopen.
 
 For a costly live filter on air/OS, use `BTextControl::SetModificationDelay(200000)` to wait 200 ms after typing. Read `Text()` on the window looper. An invocation flushes pending edits. Keep immediate delivery for cheap feedback. Check the target SDK and runtime for this API.
 
