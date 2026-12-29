@@ -21,6 +21,8 @@ Run `python3 scripts/audit_mobile.py APP --kit HAIKU/headers/os/MobileKit.h` fro
 
 Use `BNotification::SendWithReply()` for system notification actions on current air/OS. The banner can expire while the notification stays in the drawer. Check activation, swipe dismissal and Undo before treating an item as closed. Test drawer actions with Do Not Disturb on and with Show banners off for the app. Both paths should retain actions without showing a banner. Respect the system sound setting.
 
+When banner previews are hidden, keep titles, details and action labels out of the banner and Undo prompt. Verify that a persistent banner can still be swiped away.
+
 Kit 8 offers delayed live search when `B_MOBILE_KIT_DELAYED_SEARCH` is defined. Call `SearchField::SetModificationDelay(150000)` or the same method on `SearchBar` to wait 150 ms after typing. Enter and Cancel act immediately. `SetText()` silently discards pending edits.
 
 - Use NavigationController and NavigationPage for a hierarchy. Let the stack handle Back and Escape. In a wide layout, SplitView can keep the list beside its detail. Give each tab its own navigation history.
