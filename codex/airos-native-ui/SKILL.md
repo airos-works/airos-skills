@@ -42,7 +42,7 @@ Start with the task a person opens the window to do. Identify the first fact the
 
 ## Wire and verify behavior
 
-For actionable notifications, use `BNotification::SendWithReply()` when the target air/OS SDK and runtime support it. Pass a reachable messenger and a stable ID in your activation and close messages. Read `button` (0 for the body, 1 and up for actions) and `by_user` on close. A replacement sends no close reply. See `docs/airos/NOTIFICATIONS.md`.
+For actionable notifications, use `BNotification::SendWithReply()` when the target air/OS SDK and runtime support it. Pass a reachable messenger and a stable ID in your activation and close messages. Read `button` (0 for the body, 1 and up for actions) and `by_user` on close. A replacement sends no close reply. See `docs/airos/NOTIFICATIONS.md`. Desktop banner timeout closes the reply contract. Provide an ordinary on-click destination for later use from Notification Center. Test quiet delivery there with Do Not Disturb enabled.
 
 For a costly live filter on air/OS, use `BTextControl::SetModificationDelay(200000)` to wait 200 ms after typing. Read `Text()` on the window looper. An invocation flushes pending edits. Keep immediate delivery for cheap feedback. Check the target SDK and runtime for this API.
 
