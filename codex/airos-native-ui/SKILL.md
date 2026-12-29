@@ -42,6 +42,8 @@ Start with the task a person opens the window to do. Identify the first fact the
 
 ## Wire and verify behavior
 
+For a costly live filter on air/OS, use `BTextControl::SetModificationDelay(200000)` to wait 200 ms after typing. Read `Text()` on the window looper. An invocation flushes pending edits. Keep immediate delivery for cheap feedback. Check the target SDK and runtime for this API.
+
 Use a BMessage command for each operation and send menu items, buttons and shortcuts to the same handler. Set targets after attachment where the kit sets a default target. Preserve native text editing and Tab navigation. Set initial focus deliberately. In dialogs, make the safe primary action invokable with Return and honor Escape where dismissal is expected. Keep selection by stable identity when a live list refreshes.
 
 Keep network and sampling work off the window looper. Deliver results through a message or a synchronized snapshot. Distinguish loading, missing, stale and valid zero values. Keep visible units, timestamps, selection, and command state consistent across refreshes. Where the app also serves a mobile shell or auxiliary panel, inspect its presentation-switching and shared model before changing the desktop.

@@ -13,7 +13,7 @@ shows a touch root built from Mobile Kit. The model, the selection, the
 drafts, the playback and the document stay in the same objects throughout.
 
 Mobile Kit is header-only (`headers/os/MobileKit.h`, `B_MOBILE_KIT_VERSION`
-7 on current master). Its controls are native `BView`s and `BControl`s that
+8 on current master). Its controls are native `BView`s and `BControl`s that
 send ordinary `BMessage`s. They draw in air/OS Mobile's own webOS-like
 style: slate bars, an accent tint, the graphite or aluminium skin. Take
 Apple's iOS and iPadOS guidance on **behavior** (navigation, modality,
@@ -21,6 +21,8 @@ targets, gestures), and Mobile Kit's look for **appearance**. Never imitate
 iOS visuals.
 
 ## Workflow
+
+Kit 8 offers delayed live search when `B_MOBILE_KIT_DELAYED_SEARCH` is defined. Call `SearchField::SetModificationDelay(150000)` or the same method on `SearchBar` to wait 150 ms after typing. Enter and Cancel act immediately. `SetText()` silently discards pending edits.
 
 1. **One task end to end.** Pick the most frequent mobile task. Find its
    desktop command, model and error path, and keep those authoritative. Read

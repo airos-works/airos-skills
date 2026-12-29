@@ -43,7 +43,7 @@ master (v6).
 | Single-line text | `TextInput(name, placeholder, message, modification)`; `SetGlyph`, `SetBorder`, `SetSecure`, `SetKeyboardTraits`, clear button | 5 | `BTextControl` | Text field |
 | Native field sized for touch | `TextField(name, label, text, message)` | 1 | `BTextControl` | – |
 | Multi-line text | `TextArea`; `SetLines(min, max)` | 5 | `BTextView` | Text view |
-| Search | `SearchBar(name, placeholder, modified, search, cancel)`; `SetScopes`; `"text"`, `"scope"`. `SearchField` (v2) inside a bar | 2, 5 | Filter field | Search bar |
+| Search | `SearchBar(name, placeholder, modified, search, cancel)`; `SetScopes`; `"text"`, `"scope"`. `SearchField` (v2) inside a bar. Both support `SetModificationDelay(microseconds)` with `B_MOBILE_KIT_DELAYED_SEARCH` | 2, 5, 8 | Filter field | Search bar |
 | Disclosure | `ExpansionPanel(title, content, expanded)` | 6 | Disclosure | Disclosure group |
 | Forms | `FormView`; `AddSection`, `AddSwitch`, `AddTextField`, `AddSlider`, `AddChoice`, `AddValue`, `AddButton`, `AddNote`, `SetTarget` | 5 | Grid of labelled controls | Grouped form |
 

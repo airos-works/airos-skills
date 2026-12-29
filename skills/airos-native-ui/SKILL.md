@@ -54,6 +54,8 @@ placeholder names.
 
 ## Rules that matter most
 
+For a costly live filter on air/OS, use `BTextControl::SetModificationDelay(200000)` to wait 200 ms after typing. Read `Text()` on the window looper. An invocation flushes pending edits. Keep immediate delivery for cheap feedback. Check the target SDK and runtime for this API.
+
 - **Native first.** Use standard controls drawn by `BControlLook`, the system
   plain, bold and fixed fonts, and `ui_color()` roles. Draw your own `BView`
   only for content the kit has no control for: a plot, a map, a canvas, a
