@@ -102,6 +102,23 @@ Kit 8 offers delayed live search when `B_MOBILE_KIT_DELAYED_SEARCH` is defined. 
   right-to-left (the kit mirrors rows and navigation) and keyboard-only
   operation. Say "tap", not "click".
 
+## Interactive 3D surfaces
+
+For an optional `BScene3D::SceneView`, check for `<SceneView.h>` in the SDK
+and `SceneView::Available()` at runtime. Keep selection, camera state and
+the data model across changes of idiom and orientation. Keep native
+controls outside the scene. Provide visible Reset and zoom controls and a
+text equivalent for values that depend on picking or color.
+
+When dragging rotates the scene, call `BMobileKit::SetDirectTouch(view, true)`
+on the attached scene view with the window locked. Turn it off before
+removing that view. Leave the surrounding scroll view and navigation
+gestures available. Check `BMobileKit::ReduceMotion()` before starting
+automatic motion. Retain direct manipulation and stop playback offscreen.
+Test a real finger drag, cancellation, Back, rotation, and return to desktop.
+See `docs/airos/SCENE-3D.md` and the direct touch section of
+`docs/airos/MOBILE-KIT.md`.
+
 ## Reviewing a mobile layout
 
 Check, in order:

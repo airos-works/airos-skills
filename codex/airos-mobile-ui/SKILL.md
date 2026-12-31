@@ -33,6 +33,23 @@ Kit 8 offers delayed live search when `B_MOBILE_KIT_DELAYED_SEARCH` is defined. 
 - Give slow data a SkeletonView, completed empty results an EmptyState, and actionable persistent errors an InlineBanner. Include text with severity. ShowToast confirms completion. Its overload with a target and message offers Undo.
 - Enable TableRow::SetSwipeToDismiss only for reversible operations. Stage the change by stable ID, and distinguish a new row or replacement from an old timer. Recheck that the target is still eligible. Preserve explicit confirmation for permanent deletion.
 
+## Interactive 3D surfaces
+
+For an optional `BScene3D::SceneView`, check for `<SceneView.h>` in the SDK
+and `SceneView::Available()` at runtime. Keep selection, camera state and
+the data model across changes of idiom and orientation. Keep native
+controls outside the scene. Provide visible Reset and zoom controls and a
+text equivalent for values that depend on picking or color.
+
+When dragging rotates the scene, call `BMobileKit::SetDirectTouch(view, true)`
+on the attached scene view with the window locked. Turn it off before
+removing that view. Leave the surrounding scroll view and navigation
+gestures available. Check `BMobileKit::ReduceMotion()` before starting
+automatic motion. Retain direct manipulation and stop playback offscreen.
+Test a real finger drag, cancellation, Back, rotation, and return to desktop.
+See `docs/airos/SCENE-3D.md` and the direct touch section of
+`docs/airos/MOBILE-KIT.md`.
+
 ## Review the result
 
 Use Metrics and TargetSize, the skin, semantic tones and SetTint. Keep visible artwork centered in a full touch target. Test reduced motion, high contrast, large fonts, long translations, right-to-left navigation and keyboard-only operation. Use the native desktop skill for the desktop half.

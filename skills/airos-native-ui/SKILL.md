@@ -97,6 +97,23 @@ For a costly live filter on air/OS, use `BTextControl::SetModificationDelay(2000
   Set sensible size limits, and check that the window shrinks again after
   growing.
 
+## Native 3D views
+
+Use `BScene3D::SceneView` from `<SceneView.h>` for a spatial plot, mesh or
+panorama. Keep controls, legends and status text native. Check the SDK with
+`__has_include(<SceneView.h>)` and the runtime with `SceneView::Available()`.
+Keep the ordinary workflow usable without the feature. Clean-build the app
+after changing scene headers, including when the SDK marks them as system
+headers.
+
+Edit `Graph()` on the view's window looper and call `Refresh()`. Share
+meshes and textures and increment their revision after in-place edits.
+Use `Play(true)` only for continuous motion and stop it when idle. Test
+picking, Reset, keyboard operation, resizing and fractional display scale.
+The GLES path reads back a device-resolution frame. Check `BackendName()`
+and measure the complete frame before reporting hardware acceleration.
+See `docs/airos/SCENE-3D.md` and `compositor_scene_view_test --demo`.
+
 ## Composited desktops
 
 - For a translucent window, check `is_composited_desktop()` once at startup.
