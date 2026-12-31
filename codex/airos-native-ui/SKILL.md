@@ -35,6 +35,13 @@ Start with the task a person opens the window to do. Identify the first fact the
   Compositing is optional, so keep the other path. For OpenGL, pass
   `BGL_DEVICE_PIXELS`. See "Programs on a composited desktop" in
   `docs/airos/COMPOSITOR.md`.
+- For presentation-only color changes, submit up to four `window_effect`
+  rectangles with `set_window_effects()` from `<WindowEffects.h>`. Use
+  window coordinates, update them after layout, and clear them with
+  `set_window_effects(window, NULL, 0)` when switching pages. Supply both
+  frames for an animated change. Keep a fallback for `B_NOT_SUPPORTED`.
+  These effects leave the source intact and cannot redact data. See
+  “Window color effects” in `docs/airos/COMPOSITOR.md`.
 - For a cursor-free capture at device resolution, call
   `BScreen::ReadDeviceBitmap()` with an exact-size `B_RGB32` bitmap.
   Recheck dimensions if the mode changes. See `docs/airos/COMPOSITOR.md`
